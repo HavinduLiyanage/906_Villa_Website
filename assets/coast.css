@@ -1,0 +1,85 @@
+@font-face {
+  font-family: Radley;
+  src: url("fonts/radley-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+.cover-film {
+  display: inline-flex; align-items: center; gap: 11px; min-height: 44px;
+  color: var(--ivory); text-decoration: none; font: 500 .87rem var(--sans);
+}
+.cover-film-icon,.film-disc { display: inline-grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
+.cover-film-icon { width: 29px; height: 29px; }
+.cover-film-icon::before,.film-disc::before {
+  content: ""; width: 0; height: 0; margin-left: 2px; border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent; border-left: 6px solid currentColor;
+}
+.film-length { padding-left: 9px; border-left: 1px solid #d8d9c98c; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.villa-film { min-width: 0; scroll-margin-top: 24px; }
+.film-frame { position: relative; aspect-ratio: 2; overflow: hidden; background: #153332; isolation: isolate; }
+.film-frame video { width: 100%; height: 100%; display: block; object-fit: contain; }
+.film-play {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px;
+  inset: 0; width: 100%; border: 0; border-radius: 0; background: linear-gradient(0deg,#071c1955,transparent 58%);
+  color: #fffdf6; font: 550 .82rem/1 var(--sans); text-shadow: 0 1px 6px #09201de0;
+}
+.film-play:focus-visible { outline-offset: -5px; }
+.film-play > span:last-child { position: absolute; top: calc(50% + 37px); padding: 4px 9px; background: #102b28df; border-radius: 1px; }
+.film-disc { width: 59px; height: 59px; background: #173b35ac; transition: transform .3s var(--ease), background .3s; }
+.film-disc::before { border-width: 6px 0 6px 10px; }
+.villa-film figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap;
+  padding: 11px 0; border-bottom: 1px solid currentColor; color: var(--muted); font: 450 .78rem/1.4 var(--sans);
+}
+.villa-film figcaption > span:last-child { white-space: nowrap; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.garden-section .villa-film figcaption { color: #d6dfcf; border-color: #77918a; }
+.film-fallback { margin-top: .6rem; font-size: .87rem; }
+ .journal-mast {
+  display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  gap: clamp(22px,6vw,100px); align-items: center;
+}
+.journal-intro > p:last-child { max-width: 35ch; color: var(--muted); margin-top: 20px; }
+.story-enquiry { border-top: 0; background: var(--pine); color: var(--ivory); }
+.story-enquiry .eyebrow { color: #d1dbcb; }
+.story-enquiry .button { background: var(--paper); color: var(--ink); }
+@media (hover:hover) {
+  .cover-film:hover,.intro-link:hover { color: #efcf9d; }
+  .film-play:hover .film-disc { transform: scale(1.08); background: #14362fe8; }
+  .story-enquiry .button:hover { background: #e4dfcb; }
+}
+@media (max-width:699px) {
+  .journal-mast { grid-template-columns: minmax(0,1fr); }
+  .journal-intro > p:last-child { margin-top: 15px; }
+  .scene-rail { flex-wrap: wrap; }
+  .cover-film { font-size: .78rem; gap: 7px; }
+  .scene-caption { margin-left: auto; }
+  .scene-rail .film-length { display: none; }
+}
+@media (max-width:605px) {
+  .scene-rail { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; }
+  .scene-rail .film-links { grid-column: 1; grid-row: 1; }
+  .scene-rail .scene-caption { grid-column: 1; grid-row: 2; margin: 0 0 4px; }
+  .scene-rail .scene-buttons { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.film-links, .intro-link { display:flex; align-items:center; }
+.film-links { margin-right:auto; gap:20px; }
+.intro-link { gap:9px; padding:0; min-height:44px; color:inherit; border:0; background:none; font:500 .87rem var(--sans); }
+.film-links::before { content:""; order:1; height:17px; border-left:1px solid #fff7; }
+.film-links .cover-film { order:2; }
+.film-links:has([hidden])::before { display:none; }
+@media(max-width:1090px) {
+  .film-links { gap:12px; }
+  .film-links .film-length { display:none; }
+}
+@media(max-width:699px) {
+  .film-links { gap:9px; }
+  .intro-link { font-size:.78rem; gap:6px; }
+}
+@media(max-width:365px) {
+  .film-links { gap:7px; }
+  .film-links .cover-film, .intro-link { font-size:.73rem; gap:4px; }
+  .intro-link svg { display:none; }
+  .film-links .cover-film .cover-film-icon { width:22px; height:22px; }
+}
