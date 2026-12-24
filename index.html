@@ -58,7 +58,10 @@
   <main id="content">
     <section class="cover" id="top" aria-labelledby="cover-title">
       <div class="scenes" aria-hidden="true">
-        <div class="scene current" data-scene-name="At the plunge pool"><picture><source media="(max-width: 639px)" srcset="assets/photos/pool-portrait-640.webp 640w, assets/photos/pool-portrait-960.webp 960w" sizes="100vw"><img src="assets/photos/pool-to-sea-700.webp" srcset="assets/photos/pool-to-sea-700.webp 700w, assets/photos/pool-to-sea-1280.webp 1280w, assets/photos/pool-to-sea-2000.webp 2000w" sizes="100vw" width="700" height="467" alt="The plunge pool looking through coconut palms towards the sea" loading="eager" decoding="async" fetchpriority="high"></picture></div>
+        <div class="scene current" data-scene-name="At the plunge pool"><picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/films/last-portrait.webp" width="820" height="1024">
+          <img src="assets/films/last-wide.webp" width="1664" height="1024" alt="The plunge pool looking through coconut palms towards the sea" loading="eager" decoding="async" fetchpriority="high">
+        </picture></div>
         <div class="scene" data-scene-name="On the verandah"><template><picture><img src="assets/photos/the-verandah-700.webp" srcset="assets/photos/the-verandah-700.webp 700w, assets/photos/the-verandah-1280.webp 1280w, assets/photos/the-verandah-2000.webp 2000w" sizes="100vw" width="700" height="467" alt="A set table on the shaded verandah, with the pool and sea beyond" loading="eager" decoding="async"></picture></template></div>
         <div class="scene" data-scene-name="Through the beach gate"><template><picture><img src="assets/photos/sunset-gate-700.webp" srcset="assets/photos/sunset-gate-700.webp 700w, assets/photos/sunset-gate-1280.webp 1280w, assets/photos/sunset-gate-2000.webp 2000w" sizes="100vw" width="700" height="467" alt="The beach gate open to a copper-coloured sunset over the water" loading="eager" decoding="async"></picture></template></div>
       </div>
@@ -79,22 +82,13 @@
             <a class="cover-film" href="#villa-film"><span class="cover-film-icon" aria-hidden="true"></span>The villa film <span class="film-length">0:16</span></a>
           </div>
           <div class="frames" hidden>
-            <button type="button" aria-label="Show pool view" aria-pressed="true"><img src="assets/photos/pool-to-sea-700.webp" alt="" width="78" height="48"></button><button type="button" aria-label="Show verandah view" aria-pressed="false"><img src="assets/photos/the-verandah-700.webp" alt="" width="78" height="48"></button><button type="button" aria-label="Show sunset view" aria-pressed="false"><img src="assets/photos/sunset-gate-700.webp" alt="" width="78" height="48"></button>
+            <button type="button" aria-label="Show pool view" aria-pressed="true"><img src="assets/films/last-wide.webp" alt="" width="78" height="48"></button><button type="button" aria-label="Show verandah view" aria-pressed="false"><img src="assets/photos/the-verandah-700.webp" alt="" width="78" height="48"></button><button type="button" aria-label="Show sunset view" aria-pressed="false"><img src="assets/photos/sunset-gate-700.webp" alt="" width="78" height="48"></button>
           </div>
           <div class="scene-caption" aria-live="polite" aria-atomic="true"><span class="count"><b data-scene-count>01</b> / 03</span><span data-scene-title>At the plunge pool</span></div>
           <div class="scene-buttons" hidden><button type="button" class="round-control" data-scene-prev aria-label="Previous villa view"><span class="arrow left" aria-hidden="true"></span></button><button type="button" class="round-control" data-scene-next aria-label="Next villa view"><span class="arrow right" aria-hidden="true"></span></button></div>
         </div>
       </div>
     </section>
-
-    <div class="facts-band" aria-label="Villa at a glance">
-      <ul class="wrap facts">
-        <li><strong>2</strong><span>Bedrooms</span></li>
-        <li><strong><small>Up to</small> 6</strong><span>Guests</span></li>
-        <li><strong>Private</strong><span>Plunge pool</span></li>
-        <li><strong>Direct</strong><span>Beach access</span></li>
-      </ul>
-    </div>
 
     <section class="wrap chapter villa" id="villa">
       <div class="arrival-spread">
@@ -116,6 +110,12 @@
         </div>
       </div>
       <div class="bedrooms" id="bedrooms">
+        <ul class="facts facts-band" aria-label="Villa at a glance">
+          <li><strong>2</strong><span>Bedrooms</span></li>
+          <li><strong><small>Up to</small> 6</strong><span>Guests</span></li>
+          <li><strong>Private</strong><span>Plunge pool</span></li>
+          <li><strong>Direct</strong><span>Beach access</span></li>
+        </ul>
         <div class="section-heading">
           <h3>Two bedrooms. <em>One home.</em></h3>
           <p>Each sleeps three, with a king bed, a sofa bed and a private bathroom.</p>

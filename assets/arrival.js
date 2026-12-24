@@ -13,6 +13,7 @@
     if (!current) return;
     const run = current;
     current = null;
+    film.onended = null;
     run.timers.forEach(clearTimeout);
     run.animations.forEach(animation => animation.cancel());
     film.pause();
@@ -44,30 +45,37 @@
     };
     fade(".title-card",2760,580);
     fade(".film-trace",3040,350);
-    const cue = fade(".skip-film",3020,390);
-    // Keep the final cut as short as the edits inside the film. Extend the
-    // live photograph to the viewport, then uncover the facts as it settles.
-    const scene = document.querySelector(".scenes");
-    if (scene && !less.matches) {
-      const height = scene.offsetHeight;
-      const extra = Math.max(0,player.clientHeight-height);
-      const start = "translateY("+extra/2+"px) scale("+(1.018+extra/height)+")";
-      for (const plane of [scene,document.querySelector(".cover-shade")]) {
-        run.animations.push(plane.animate([{transform:start},{transform:"none"}],{
-          delay:2920,duration:1240,easing:"cubic-bezier(.27,.04,.18,1)",fill:"both"
-        }));
-      }
-    }
-    fade(".rushes",3030,360);
-    // Release input as soon as the title clears. The camera finishes
-    // independently, so a guest can already scroll or choose a scene.
-    cue.onfinish = () => {
-      if (current !== run) return;
-      root.classList.add("showing-villa");
+    fade(".skip-film",3160,420);
+    // The film and cover share a frame. Bring up the lettering while the film's
+    // tint is still dissolving, then release the dialog before the fades finish.
+    function revealCover() {
+      if (current !== run || run.revealing) return;
+      run.revealing = true;
       film.pause();
-      player.close();
-      later(run,760,()=>finish());
-    };
+      if (less.matches) return finish();
+      root.classList.add("showing-villa");
+      const enter = (selector, delay, duration) => {
+        const animation = document.querySelector(selector).animate([{opacity:0},{opacity:1}], {
+          delay, duration, easing:"cubic-bezier(.37,0,.24,1)", fill:"backwards"
+        });
+        run.animations.push(animation);
+        return animation;
+      };
+      enter(".cover-place",0,1120);
+      enter(".cover h1 .type-line:first-child > span",80,1280);
+      enter(".cover h1 .type-line:last-child > span",200,1280);
+      enter(".home-page .masthead",220,1300);
+      enter(".cover-intro",420,1150);
+      enter(".cover-actions",560,1120);
+      const controls = enter(".scene-rail",680,1100);
+      fade(".rushes",0,780).onfinish = () => {
+        if (current === run) player.close();
+      };
+      controls.onfinish = () => { if (current === run) finish(); };
+    }
+    film.onended = revealCover;
+    // Also release the page if playback was blocked or stalled.
+    later(run,film.paused ? 3360 : 3950,revealCover);
   }
 
   function play() {
@@ -93,7 +101,7 @@
     // If playback is disallowed, dissolve from the matching opening still.
     film.play().then(() => roll(run),()=>roll(run));
     later(run,700,() => roll(run));
-    later(run,5300,() => finish());
+    later(run,7000,() => finish());
   }
 
   // Preserve the page width through the dissolve, including on systems with scrollbars.
@@ -101,10 +109,8 @@
     if (!event.ctrlKey) event.preventDefault();
   }, {passive:false});
   window.addEventListener("scroll", () => {
-    if (current && window.scrollY) {
-      if (!player.open) finish();
-      else if (isHome()) window.scrollTo({top:0,behavior:"instant"});
-    }
+    if (current && player.open && window.scrollY && isHome())
+      window.scrollTo({top:0,behavior:"instant"});
   }, {passive:true});
   player.querySelector("button").onclick = () => finish(true);
   player.oncancel = event => {event.preventDefault(); finish(true);};

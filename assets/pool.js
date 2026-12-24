@@ -43,12 +43,14 @@
       }
       void main(){
         vec2 xy = crop.xy + uv*crop.zw;
-        float back = mix(max(.809+(.51-xy.x)*.52, .811+(xy.x-.51)*.073),
-                         max(.686+(.49-xy.x)*.215,.686+(xy.x-.49)*.15),portrait);
+        // Waterline in the wide and portrait end frames of the opening film.
+        float back = mix(max(.803+(.345-xy.x)*.58, .803+(xy.x-.345)*.245),
+                         max(.802+(.485-xy.x)*.32,.802+(xy.x-.485)*.14),portrait);
+        if (portrait < .5) back = max(back,.946+(xy.x-.901)*3.);
         float mask = smoothstep(back,back+.04,xy.y);
         if (mask<=.001) discard;
-        vec2 p=project(vec2(xy.x,xy.y-mix(.80,.67,portrait)));
-        vec2 delta=p-project(vec2(hit.x,hit.y-mix(.80,.67,portrait)));
+        vec2 p=project(vec2(xy.x,xy.y-.80));
+        vec2 delta=p-project(vec2(hit.x,hit.y-.80));
         float age = t-hit.z;
         float radius=length(delta);
         float ring = (radius-age*.39);
@@ -84,9 +86,8 @@
     const w=image.clientWidth,h=image.clientHeight;
     const ratio = image.naturalWidth/image.naturalHeight;
     const fullW=Math.max(w,h*ratio),fullH=fullW/ratio;
-    const originY = innerWidth<700 ? .56 : .88;
     // Render only the bottom 45 percent of the image.
-    crop=[.52*(1-w/fullW),originY*(1-h/fullH)+.55*h/fullH,w/fullW,.45*h/fullH];
+    crop=[.5*(1-w/fullW),.5*(1-h/fullH)+.55*h/fullH,w/fullW,.45*h/fullH];
     canvas.width=Math.min(1060,w);
     canvas.height=Math.ceil(.45*h*canvas.width/w);
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -123,7 +124,7 @@
     if (event.clientY < box.top || !box.width) return;
     const x = crop[0]+(event.clientX-box.left)/box.width*crop[2];
     const y = crop[1]+(event.clientY-box.top)/box.height*crop[3];
-    if(y<(image.naturalWidth<image.naturalHeight ? .72 : .83))return;
+    if(y<.81)return;
     touch=performance.now();
     pointer[0]=x;pointer[1]=y;pointer[2]=(touch-start)/1000;
     canvas.style.opacity=1;
