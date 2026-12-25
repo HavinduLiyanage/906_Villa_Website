@@ -89,6 +89,7 @@
       } catch {
         if (ticket === revision && !image.naturalWidth) {
           requested = active;
+          caption.classList.add("load-error");
           caption.textContent = "This view could not load. Try again.";
         }
         if (!image.naturalWidth) return;
@@ -104,6 +105,7 @@
       [...frames.children].forEach((button, index) =>
         button.setAttribute("aria-pressed", String(index === active)));
       count.textContent = String(active + 1).padStart(2, "0");
+      caption.classList.remove("load-error");
       caption.textContent = incoming.dataset.sceneName;
 
       if (reducedMotion.matches || !incoming.animate) {
@@ -473,7 +475,7 @@
         const drift = !small.matches && !reducedMotion.matches ? Math.min(21, Math.max(0, -box.top * .065)) : 0;
         cover.style.setProperty("--drift", drift + "px");
         const cta = reserve.querySelector(".button");
-        const visible = small.matches && box.bottom < 0 &&
+        const visible = small.matches && box.bottom <= 1 &&
           cta.getBoundingClientRect().top > innerHeight-50 && reserve.querySelector(".reserve-copy").getBoundingClientRect().top > 90;
         dock.hidden = !small.matches;
         dock.inert = !visible;
